@@ -1,6 +1,8 @@
 from django.shortcuts import render
 from django.shortcuts import HttpResponse
 from .models import News,Category
+from .forms import NewsForm
+from django.shortcuts import redirect
 
 def index(request):
     news = News.objects.all()
@@ -27,3 +29,14 @@ def get_category(request, pk):
         'categories': categories,
         'title': 'Категория'
     })
+    
+def add_news(request):
+    if request.method == 'POST':
+        form = NewsForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = NewsForm()
+
+    return render(request, 'news/add_news.html', {'form': form})    
