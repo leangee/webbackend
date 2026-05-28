@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<h1>Новости со всего мира</h1>
+
+{% include 'inc/_nav.html' %}
+
+<div style="display: flex;">
+    <div style="width: 30%;">
+        {% block sidebar %}{% endblock %}
+    </div>
+
+    <div style="width: 70%;">
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+</body>
+</html>
