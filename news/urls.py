@@ -3,6 +3,7 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='home'),
-    path('category/<int:pk>/', views.get_category, name='category'),
+    path('category/<int:category_id>/', views.get_category, name='category'),
     path('add-news/', views.add_news, name='add_news'),
+    path('news/<int:news_id>/', views.view_news, name='view_news'),
 ]
